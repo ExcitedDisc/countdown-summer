@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -195,6 +196,12 @@ export function Countdown() {
     <div className={cn("relative flex min-h-screen w-full flex-col overflow-hidden", theme.pageBackground)}>
       <title>{theme.pageTitle}</title>
       <HolidaySelector selected={holiday} onSelect={setStoredId} dark={theme.dark} />
+      <Link
+        href="/2027"
+        className="fixed top-4 right-4 z-50 rounded-full border border-black/10 bg-white/90 px-3 py-2 text-xs font-medium text-slate-800 shadow-lg transition-colors hover:bg-white sm:text-sm"
+      >
+        Countdown to 2027
+      </Link>
 
       <main className="relative flex flex-1 items-center justify-center overflow-hidden px-6 py-24">
         <FloatingBlob className={cn("-top-24 -left-24 h-72 w-72", theme.iconClassName, "opacity-40")} duration={10} />
